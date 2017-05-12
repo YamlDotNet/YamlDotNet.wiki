@@ -5,11 +5,10 @@ Explains how to load YAML using the representation model.
 ## Code
 
 ```C#
-using System;
 using System.IO;
-using Xunit.Abstractions;
 using YamlDotNet.RepresentationModel;
 using YamlDotNet.Samples.Helpers;
+using Xunit.Abstractions;
 
 namespace YamlDotNet.Samples
 {
@@ -91,6 +90,7 @@ namespace YamlDotNet.Samples
 ...";
     }
 }
+
 ```
 
 ## Output
