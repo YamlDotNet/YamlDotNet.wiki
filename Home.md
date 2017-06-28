@@ -5,23 +5,30 @@ A serialization library is also included that allows to read and write objects f
 
 Currently, YamlDotNet supports [version 1.1 of the YAML specification](http://yaml.org/spec/1.1/).
 
-# What is YAML?
+## What is YAML?
 
 YAML, which stands for "YAML Ain't Markup Language",
 is described as "a human friendly data serialization standard for all programming languages".
 Like XML, it allows to represent about any kind of data in a portable, platform-independent format.
 Unlike XML, it is "human friendly", which means that it is easy for a human to read or produce a valid YAML document.
 
-# The YamlDotNet library
+## The YamlDotNet library
 
 The library has now been successfully used in multiple projects and is considered fairly stable.
 
-## Where to get it?
+## Installing
 
-The most up-to-date version can always be found in the following NuGet packages:
+Just install the [YamlDotNet NuGet package](http://www.nuget.org/packages/YamlDotNet/):
 
-* [http://www.nuget.org/packages/YamlDotNet/](http://www.nuget.org/packages/YamlDotNet/)
-* [http://www.nuget.org/packages/YamlDotNet.Dynamic/](http://www.nuget.org/packages/YamlDotNet.Dynamic/)
+```
+PM> Install-Package YamlDotNet
+```
+
+If you need signed assemblies, install the [YamlDotNet.Signed NuGet package](http://www.nuget.org/packages/YamlDotNet.Signed/) instead:
+
+```
+PM> Install-Package YamlDotNet.Signed
+```
 
 YamlDotNet is also available on the [Unity Asset Store](https://www.assetstore.unity3d.com/en/#!/content/36292).
 
@@ -29,9 +36,6 @@ There is also a continuous integration project configured on AppVeyor where
 you can download the binaries:
 
 * [YamlDotNet ![Build status](https://ci.appveyor.com/api/projects/status/x85wtxbrtckwbo3p/branch/master)](https://ci.appveyor.com/project/aaubry/yamldotnet)
-* [YamlDotNet.Dynamic ![Build status](https://ci.appveyor.com/api/projects/status/0gaawdyk4uf7u9ab/branch/master)](https://ci.appveyor.com/project/aaubry/yamldotnet-dynamic)
-
-You can also [clone the project on GitHub](https://github.com/aaubry/YamlDotNet) if you are interested.
 
 ## License
 
