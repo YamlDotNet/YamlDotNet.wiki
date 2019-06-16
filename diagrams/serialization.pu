@@ -1,0 +1,20 @@
+@startuml Serializer
+
+hide circle
+
+class Serializer
+ISerializer ()- Serializer
+
+interface IValueSerializer
+IValueSerializer <|.. ValueSerializer
+class ValueSerializer
+
+Serializer -> IValueSerializer
+
+interface IObjectGraphTraversalStrategy
+interface IEventEmitter
+interface IYamlTypeConverter
+interface IObjectGraphVisitor<TContext>
+
+
+@enduml

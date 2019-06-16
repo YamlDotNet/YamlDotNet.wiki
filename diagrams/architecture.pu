@@ -1,0 +1,150 @@
+@startuml High-level
+
+package YamlDotNet {
+
+    package Serialization {
+        component Deserializer [
+            <b>Deserializer</b>
+            Loads a YAML document
+            into an object graph.
+        ]
+        component Serializer [
+            <b>Serializer</b>
+            Stores an object graph
+            as a YAML document.
+        ]
+    }
+
+    package RepresentationModel {
+        component YamlStream [
+            <b>YamlStream</b>
+            Loads and stores a YAML stream
+            into an in-memory representation.
+        ]
+    }
+
+    package Core {
+        
+        component Parser [
+            <b>Parser</b>
+            Parses a sequence of
+            tokens into YAML events.
+        ]
+        
+        () IParser
+        
+        component Scanner [
+            <b>Scanner</b>
+            Parses a YAML text stream
+            into a sequence of tokens.
+        ]
+
+        component Emitter [
+            <b>Emitter</b>
+            Writes YAML events
+            to a stream.
+        ]
+
+        () IEmitter
+
+        Parser -left- IParser
+        Emitter -left- IEmitter
+    }
+
+    Serializer --> IEmitter
+    Deserializer --> IParser
+
+    YamlStream --> IEmitter
+    YamlStream --> IParser
+
+    Parser --> Scanner
+}
+@enduml
+
+@startuml Serialization overview
+    hide circle
+
+    class SerializerBuilder {
+        __
+        Build()
+        .. configuration ..
+        {method} With...()
+        {method} Without...()
+        ...
+    }
+
+    class Serializer {
+        Serialize(writer, graph)
+    }
+
+    interface IValueSerializer {
+        SerializeValue(emitter, value, type)
+    }
+    
+    class ValueSerializer
+
+    SerializerBuilder ..> ValueSerializer : creates
+    SerializerBuilder ..> Serializer : creates
+    Serializer -right-> IValueSerializer
+    ValueSerializer -up-|> IValueSerializer
+
+    note bottom of Serializer
+        Serializer is just a façade
+        for IValueSerializer.
+    end note
+
+    note right of SerializerBuilder
+        Provides methods to configure
+        the behavior of the serializers
+        that it will create.
+    end note
+
+    note right of ValueSerializer
+        Performs the actual
+        serialization work.
+    end note
+@enduml
+
+@startuml Deserialization overview
+    hide circle
+
+    class DeserializerBuilder {
+        __
+        Build()
+        .. configuration ..
+        {method} With...()
+        {method} Without...()
+        ...
+    }
+
+    class Deserializer {
+        Deserialize(writer, graph)
+    }
+
+    interface IValueDeserializer {
+        ' DeserializeValue(emitter, value, type)
+    }
+    
+    class ValueDeserializer
+
+    DeserializerBuilder ..> ValueDeserializer : creates
+    DeserializerBuilder ..> Deserializer : creates
+    Deserializer -right-> IValueDeserializer
+    ValueDeserializer -up-|> IValueDeserializer
+
+    note bottom of Deserializer
+        Deserializer is just a façade
+        for IValueDeserializer.
+    end note
+
+    note right of DeserializerBuilder
+        Provides methods to configure
+        the behavior of the deserializers
+        that it will create.
+    end note
+
+    note right of ValueDeserializer
+        Performs the actual
+        deserialization work.
+    end note
+@enduml

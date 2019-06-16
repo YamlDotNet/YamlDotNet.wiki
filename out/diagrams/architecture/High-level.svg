@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="455px" preserveAspectRatio="none" style="width:819px;height:455px;" version="1.1" viewBox="0 0 819 455" width="819px" zoomAndPan="magnify"><defs><filter height="300%" id="f10lztcw1t9vnz" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--cluster YamlDotNet--><polygon fill="#FFFFFF" filter="url(#f10lztcw1t9vnz)" points="14,16,111,16,118,38.2969,797,38.2969,797,443,14,443,14,16" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="14" x2="118" y1="38.2969" y2="38.2969"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="91" x="18" y="30.9951">YamlDotNet</text><!--cluster Serialization--><polygon fill="#FFFFFF" filter="url(#f10lztcw1t9vnz)" points="331,43,433,43,440,65.2969,789,65.2969,789,157,331,157,331,43" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="331" x2="440" y1="65.2969" y2="65.2969"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="96" x="335" y="57.9951">Serialization</text><!--cluster RepresentationModel--><polygon fill="#FFFFFF" filter="url(#f10lztcw1t9vnz)" points="22,43,196,43,203,65.2969,312,65.2969,312,157,22,157,22,43" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="22" x2="203" y1="65.2969" y2="65.2969"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="168" x="26" y="57.9951">RepresentationModel</text><!--cluster Core--><polygon fill="#FFFFFF" filter="url(#f10lztcw1t9vnz)" points="196,182,240,182,247,204.2969,743,204.2969,743,435,196,435,196,182" style="stroke: #000000; stroke-width: 1.5;"/><line style="stroke: #000000; stroke-width: 1.5;" x1="196" x2="247" y1="204.2969" y2="204.2969"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="38" x="200" y="196.9951">Core</text><!--entity Deserializer--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="209" x="571.5" y="70"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="760.5" y="75"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="758.5" y="77"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="758.5" y="81"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="94" x="586.5" y="102.9951">Deserializer</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="169" x="586.5" y="119.292">Loads a YAML document</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="142" x="586.5" y="135.5889">into an object graph.</text><!--entity Serializer--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="197" x="339.5" y="70"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="516.5" y="75"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="514.5" y="77"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="514.5" y="81"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="74" x="354.5" y="102.9951">Serializer</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="157" x="354.5" y="119.292">Stores an object graph</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="148" x="354.5" y="135.5889">as a YAML document.</text><!--entity YamlStream--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="274" x="30" y="70"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="284" y="75"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="282" y="77"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="282" y="81"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="93" x="45" y="102.9951">YamlStream</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="224" x="45" y="119.292">Loads and stores a YAML stream</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="234" x="45" y="135.5889">into an in-memory representation.</text><!--entity Parser--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="214" x="521" y="209"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="715" y="214"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="713" y="216"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="713" y="220"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="52" x="536" y="241.9951">Parser</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="150" x="536" y="258.292">Parses a sequence of</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="174" x="536" y="274.5889">tokens into YAML events.</text><!--entity IParser--><ellipse cx="477" cy="248.5" fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="47" x="453.5" y="278.4951">IParser</text><!--entity Scanner--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="225" x="509.5" y="348"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="714.5" y="353"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="712.5" y="355"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="712.5" y="359"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="65" x="524.5" y="380.9951">Scanner</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="182" x="524.5" y="397.292">Parses a YAML text stream</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="185" x="524.5" y="413.5889">into a sequence of tokens.</text><!--entity Emitter--><rect fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" height="78.8906" style="stroke: #A80036; stroke-width: 1.5;" width="175" x="257.5" y="209"/><rect fill="#FEFECE" height="10" style="stroke: #A80036; stroke-width: 1.5;" width="15" x="412.5" y="214"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="410.5" y="216"/><rect fill="#FEFECE" height="2" style="stroke: #A80036; stroke-width: 1.5;" width="4" x="410.5" y="220"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="56" x="272.5" y="241.9951">Emitter</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="135" x="272.5" y="258.292">Writes YAML events</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="82" x="272.5" y="274.5889">to a stream.</text><!--entity IEmitter--><ellipse cx="213" cy="248.5" fill="#FEFECE" filter="url(#f10lztcw1t9vnz)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="52" x="187" y="278.4951">IEmitter</text><!--link IParser to Parser--><path d="M486.1426,248.5 C497.687,248.5 509.2314,248.5 520.7757,248.5 " fill="none" id="IParser-Parser" style="stroke: #A80036; stroke-width: 1.0;"/><!--link IEmitter to Emitter--><path d="M222.0234,248.5 C233.7126,248.5 245.4018,248.5 257.091,248.5 " fill="none" id="IEmitter-Emitter" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Serializer to IEmitter--><path d="M341.6452,149.0154 C334.3462,151.7851 327.0716,154.4763 320,157 C284.916,169.5208 267.4082,156.7721 240,182 C224.976,195.8289 218.1229,219.203 215.1362,234.2352 " fill="none" id="Serializer-IEmitter" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="214.2028,239.3628,219.7501,231.2248,215.0984,234.4437,211.8795,229.7919,214.2028,239.3628" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Deserializer to IParser--><path d="M573.3062,149.0959 C539.9839,162.6609 509.975,175.9454 504,182 C489.8129,196.376 482.767,219.2077 479.5069,234.0236 " fill="none" id="Deserializer-IParser" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="478.4708,239.0889,484.1933,231.0731,479.4728,234.1903,476.3555,229.4699,478.4708,239.0889" style="stroke: #A80036; stroke-width: 1.0;"/><!--link YamlStream to IEmitter--><path d="M180.1818,149.3318 C189.6376,177.905 201.8192,214.7145 208.3583,234.4739 " fill="none" id="YamlStream-IEmitter" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="209.9701,239.3446,210.9398,229.5436,208.3991,234.5978,203.3449,232.0572,209.9701,239.3446" style="stroke: #A80036; stroke-width: 1.0;"/><!--link YamlStream to IParser--><path d="M293.1315,149.0881 C303.2036,151.8877 313.2496,154.5625 323,157 C378.8102,170.9518 405.6225,145.393 450,182 C465.7519,194.9937 472.401,218.602 475.1466,233.9107 " fill="none" id="YamlStream-IParser" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="475.9912,239.1403,478.5049,229.6176,475.1939,234.2043,470.6073,230.8933,475.9912,239.1403" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Parser to Scanner--><path d="M626.2806,288.3318 C625.5526,305.1987 624.7006,324.9357 623.9493,342.3412 " fill="none" id="Parser-Scanner" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="623.7196,347.6624,628.1042,338.8434,623.9353,342.6671,620.1116,338.4982,623.7196,347.6624" style="stroke: #A80036; stroke-width: 1.0;"/><!--
+@startuml High-level
+
+package YamlDotNet {
+
+    package Serialization {
+        component Deserializer [
+            <b>Deserializer</b>
+            Loads a YAML document
+            into an object graph.
+        ]
+        component Serializer [
+            <b>Serializer</b>
+            Stores an object graph
+            as a YAML document.
+        ]
+    }
+
+    package RepresentationModel {
+        component YamlStream [
+            <b>YamlStream</b>
+            Loads and stores a YAML stream
+            into an in-memory representation.
+        ]
+    }
+
+    package Core {
+        
+        component Parser [
+            <b>Parser</b>
+            Parses a sequence of
+            tokens into YAML events.
+        ]
+        
+        () IParser
+        
+        component Scanner [
+            <b>Scanner</b>
+            Parses a YAML text stream
+            into a sequence of tokens.
+        ]
+
+        component Emitter [
+            <b>Emitter</b>
+            Writes YAML events
+            to a stream.
+        ]
+
+        () IEmitter
+
+        Parser -left- IParser
+        Emitter -left- IEmitter
+    }
+
+    Serializer - -> IEmitter
+    Deserializer - -> IParser
+
+    YamlStream - -> IEmitter
+    YamlStream - -> IParser
+
+    Parser - -> Scanner
+}
+@enduml
+
+PlantUML version 1.2019.03(Sun Mar 10 11:04:44 WET 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 11.0.3+7-Ubuntu-1ubuntu219.04.1
+Operating System: Linux
+OS Version: 5.0.0-16-generic
+Default Encoding: UTF-8
+Language: en
+Country: US
+--></g></svg>
