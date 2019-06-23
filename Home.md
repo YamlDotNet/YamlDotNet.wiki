@@ -49,10 +49,12 @@ is not a requirement.
 
 ## Documentation
 
-The documentation is lacking. Any help on this matter would be greatly appreciated.
+The documentation is a work in progress. Here is what is currently covered:
 
-The [samples page](Samples) contains some code samples that illustrate how to
-use the library for various use cases.
+- An [overview of the library's organization](Overview.md).
+- [How to use the serialization](Serialization.md) facilities to convert objects from and to YAML.
+
+The [samples page](Samples) contains some code samples that illustrate how to use the library for various use cases.
 
 Usage questions about YamlDotNet should be asked on
 [StackOverflow](http://stackoverflow.com/questions/tagged/yamldotnet),
