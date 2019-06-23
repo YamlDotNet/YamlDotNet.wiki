@@ -83,7 +83,7 @@ serializer.Serialize(Console.Out, contacts);
 
 outputs:
 
-```yaml
+```yaml output
 - Name: Oz-Ware
   PhoneNumber: 123456789
   RepresentativeName: John Smith
@@ -101,7 +101,7 @@ serializer.Serialize(Console.Out, contacts);
 
 outputs:
 
-```yaml
+```yaml output
 - Name: Oz-Ware
   PhoneNumber: 123456789
 ```
@@ -124,7 +124,7 @@ serializer.Serialize(Console.Out, contacts);
 
 outputs:
 
-```yaml
+```yaml output
 - !company
   Name: Oz-Ware
   PhoneNumber: 123456789
@@ -153,7 +153,7 @@ serializer.Serialize(Console.Out, contacts);
 
 outputs:
 
-```yaml
+```yaml output
 - Name: Oz-Ware
   PhoneNumber: 123456789
   RepresentativeName: "John Smith"
@@ -190,8 +190,162 @@ Defines the maximum allowed depth in the serialized object graphs.
 
 Registers an `IEventEmitter` that can intercept and modify the YAML events before they are written to the `IEmitter`. The following example shows the registration of a custom `IEventEmitter` that forces the flow style for sequences of integers.
 
-```c#
+```c# id=FlowStyleIntegerSequences
+class FlowStyleIntegerSequences : ChainedEventEmitter
+{
+    public FlowStyleIntegerSequences(IEventEmitter nextEmitter)
+        : base(nextEmitter) {}
 
+    public override void Emit(SequenceStartEventInfo eventInfo, IEmitter emitter)
+    {
+        if (typeof(IEnumerable<int>).IsAssignableFrom(eventInfo.Source.Type))
+        {
+            eventInfo = new SequenceStartEventInfo(eventInfo.Source)
+            {
+                Style = SequenceStyle.Flow
+            };
+        }
+
+        nextEmitter.Emit(eventInfo, emitter);
+    }
+}
+```
+
+```c# include=FlowStyleIntegerSequences
+var serializer = new SerializerBuilder()
+    .WithEventEmitter(next => new FlowStyleIntegerSequences(next))
+    .Build();
+
+serializer.Serialize(Console.Out, new {
+    strings = new[] { "one", "two", "three" },
+    ints = new[] { 1, 2, 3 }
+});
+```
+
+outputs:
+
+```yaml output
+strings:
+- one
+- two
+- three
+ints: [1, 2, 3]
+```
+
+### `EnsureRoundtrip()`
+
+Ensures that it will be possible to deserialize the serialized objects.
+This option will force the emission of tags and emit only properties with setters.
+
+### `DisableAliases()`
+
+When the same object appears multiple times in the serialized graph, the default behaviour is to emit it only once, assigning it an anchor, and use aliases to reference it on its subsequent occurrences. `DisableAliases` prevents this and causes the object to be emitted multiple times.
+
+Assigning anchors has a performance cost because the object graph must be walked twice, so if you know that there won't be duplicate references, or you don't mind the duplication, it may be benefical to use `DisableAliases`.
+
+The following example illustrates the difference between the two behaviours:
+
+```c#
+var address = new
+{
+    street = "123 Tornado Alley, Suite 16",
+    city = "East Westville",
+    state = "KS"
+};
+
+var receipt = new
+{
+    bill_to = address,
+    ship_to = address,
+};
+
+Console.WriteLine("# First, with aliases enabled (default)");
+new SerializerBuilder()
+    .Build()
+    .Serialize(Console.Out, receipt);
+
+Console.WriteLine("# Then, with aliases disabled");
+new SerializerBuilder()
+    .DisableAliases()
+    .Build()
+    .Serialize(Console.Out, receipt);
+```
+
+outputs:
+
+```yaml output
+# First, with aliases enabled (default)
+bill_to: &o0
+  street: 123 Tornado Alley, Suite 16
+  city: East Westville
+  state: KS
+ship_to: *o0
+# Then, with aliases disabled
+bill_to:
+  street: 123 Tornado Alley, Suite 16
+  city: East Westville
+  state: KS
+ship_to:
+  street: 123 Tornado Alley, Suite 16
+  city: East Westville
+  state: KS
+```
+
+### `EmitDefaults()`
+
+The default behaviour of the serializer is to ommit values that are the default value for that type. This means that null references are skipped, but also zero-valued integers or enums.
+
+Calling `EmitDefaults` instructs the serializer that default values should be emitted nonetheless.
+
+The following example illustrates the difference between the two behaviours:
+
+```c#
+var valueWithDefaults = new
+{
+    zero = 0,
+    @null = (string)null
+};
+
+Console.WriteLine("# First, without default values (default)");
+new SerializerBuilder()
+    .Build()
+    .Serialize(Console.Out, valueWithDefaults);
+
+Console.WriteLine("# Then, with default values");
+new SerializerBuilder()
+    .EmitDefaults()
+    .Build()
+    .Serialize(Console.Out, valueWithDefaults);
+```
+
+outputs:
+
+```yaml output
+# First, without default values (default)
+{}
+# Then, with default values
+zero: 0
+null: 
+```
+
+### `JsonCompatible()`
+
+YAML aims to be a superset of JSON. This implies that, in theory, any valid JSON document should also be a valid YAML document. Calling `JsonCompatible` instructs the serializer to emit YAML that uses only constructs that also exist in JSON.
+
+The following example illustrates this:
+
+```c# include=contacts
+var serializer = new SerializerBuilder()
+    .JsonCompatible()
+    .Build();
+
+serializer.Serialize(Console.Out, contacts);
+```
+
+outputs:
+
+```json output
+[{"Name": "Oz-Ware", "PhoneNumber": "123456789", "RepresentativeName": "John Smith"}]
 ```
 
 ## Extending the serializer
@@ -200,4 +354,8 @@ The serializer offers extension points that offer greater control over the seria
 
 Using these requires a deeper understanding of the internals of the `Serializer`.
 
-TODO
+TODO:
+
+- `WithPreProcessingPhaseObjectGraphVisitor`
+- `WithEmissionPhaseObjectGraphVisitor`
+- `WithObjectGraphTraversalStrategyFactory`
