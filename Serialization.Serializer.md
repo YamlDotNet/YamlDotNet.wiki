@@ -10,8 +10,10 @@ serializer.Serialize(Console.Out, new {
     Hello = "world"
 });
 ```
+
 This will produce the following output:
-```yaml
+
+```yaml output
 Hello: world
 ```
 
@@ -24,7 +26,6 @@ The `Serializer` itself is immutable thus its behaviour cannot be altered after 
 The `SerializerBuilder` provides a series of methods that configure specific aspects of the serializer. These methods are described below.
 
 Many of these methods register a component that is inserted into a chain of components, and offer various overloads that allow to configure the location of the registered component in the chain. This is discussed in detail in the [dedicated documentation page](Serialization.ComponentChainRegistration.md).
-
 
 ### `IgnoreFields()`
 
@@ -46,7 +47,7 @@ Specifies the [type resolver](Serialization.TypeResolver.md) that will be used t
 
 Consider the following class:
 
-```c#
+```c# id=contacts
 interface IContact
 {
     string Name { get; }
@@ -73,13 +74,15 @@ IContact[] contacts = new IContact[]
 
 When serializing a CompanyContact as IContact, by default all members of CompanyContact will be emitted because of the `DynamicTypeResolver`:
 
-```c#
+```c# include=contacts
 var serializer = new SerializerBuilder()
     .Build();
 
 serializer.Serialize(Console.Out, contacts);
 ```
+
 outputs:
+
 ```yaml
 - Name: Oz-Ware
   PhoneNumber: 123456789
@@ -88,14 +91,16 @@ outputs:
 
 If instead we configure the serializer with `StaticTypeResolver`, only the members defined in the interface will be emitted:
 
-```c#
+```c# include=contacts
 var serializer = new SerializerBuilder()
     .WithTypeResolver(new StaticTypeResolver())
     .Build();
 
 serializer.Serialize(Console.Out, contacts);
 ```
+
 outputs:
+
 ```yaml
 - Name: Oz-Ware
   PhoneNumber: 123456789
@@ -109,14 +114,16 @@ Associates a YAML tag to a .NET type. When serializing derived classes or interf
 
 Building up on the previous example, when we register a tag mapping for the CompanyContact type, we can see that the tag is emitted along with the contact:
 
-```c#
+```c# include=contacts
 var serializer = new SerializerBuilder()
     .WithTagMapping("!company", typeof(CompanyContact))
     .Build();
 
 serializer.Serialize(Console.Out, contacts);
 ```
+
 outputs:
+
 ```yaml
 - !company
   Name: Oz-Ware
@@ -130,7 +137,7 @@ This would allow us to distinguish between different implementations of the ICon
 
 Associates a [custom attribute](https://docs.microsoft.com/en-us/dotnet/api/system.attribute?view=netstandard-2.0) to a class member. This allows to apply the `YamlIgnore` and `YamlMember` attributes to classes without modifying them:
 
-```c#
+```c# include=contacts
 var serializer = new SerializerBuilder()
     .WithAttributeOverride<CompanyContact>(
         c => c.RepresentativeName,
@@ -143,7 +150,9 @@ var serializer = new SerializerBuilder()
 
 serializer.Serialize(Console.Out, contacts);
 ```
+
 outputs:
+
 ```yaml
 - Name: Oz-Ware
   PhoneNumber: 123456789
@@ -157,6 +166,7 @@ Registers a [type converter](Serialization.TypeConverters.md) that can completel
 ### `WithoutTypeConverter(Type)`
 
 Removes a previously registered [type converter](Serialization.TypeConverters.md). This is mostly useful to disable one of the built-in type converters:
+
 - `GuidConverter`
 - `SystemTypeConverter`
 
@@ -184,19 +194,10 @@ Registers an `IEventEmitter` that can intercept and modify the YAML events befor
 
 ```
 
-
-
-
-
-
-
 ## Extending the serializer
 
-The serializer offers extension points that offer greater control over the serialization process. 
+The serializer offers extension points that offer greater control over the serialization process.
 
 Using these requires a deeper understanding of the internals of the `Serializer`.
 
 TODO
-
-
-
