@@ -82,4 +82,4 @@ specialDelivery: >-
   man behind the curtain.
 ```
 
-Because they have different dependencies, and keeping in line with the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle), serialization and deserialization services are provided by different classes, named [Serializer](Serialization.Serializer.md) and [Deserializer](Serialization.Deserializer.md), respectively.
+Because they have different dependencies, and keeping in line with the [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single_responsibility_principle), serialization and deserialization services are provided by different classes, named [Serializer](Serialization.Serializer) and [Deserializer](Serialization.Deserializer), respectively.

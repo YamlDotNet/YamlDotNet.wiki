@@ -2,5 +2,6 @@ tools
 samples-runner/Program.cs
 samples-runner/bin
 samples-runner/obj
+samples-runner/input
 
 

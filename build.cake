@@ -11,6 +11,8 @@ Task("Update-Samples")
     .DoesForEach(GetFiles("*.md"), file =>
     {
         Information("Processing {0}", file);
+
+        System.IO.File.WriteAllText("./samples-runner/input", "");
         
         var markdown = System.IO.File.ReadAllText(file.ToString());
         var pipeline = new MarkdownPipelineBuilder().Build();
@@ -38,6 +40,11 @@ Task("Update-Samples")
         foreach (var codeBlock in codeBlocks)
         {
             // Information("Block {0} args: {1}", codeBlock.Language, string.Join(',', codeBlock.Arguments.Select(a => $"{a.Key}:{a.Value}")));
+
+            if (codeBlock.Arguments.Any(a => a.Key == "input"))
+            {
+                System.IO.File.WriteAllText("./samples-runner/input", codeBlock.Block.Lines.ToString());
+            }
 
             if (codeBlock.Arguments.Any(a => a.Key == "output"))
             {

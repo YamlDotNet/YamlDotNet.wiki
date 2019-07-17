@@ -1,6 +1,6 @@
 # Object serialization to YAML
 
-As [discussed](Serialization.md), serialization of objects to YAML is performed by the `Serializer` class.
+As [discussed](Serialization), serialization of objects to YAML is performed by the `Serializer` class.
 
 For simple use cases, it is enough to just create an instance and call the `Serialize()` method:
 
@@ -25,7 +25,7 @@ The `Serializer` itself is immutable thus its behaviour cannot be altered after 
 
 The `SerializerBuilder` provides a series of methods that configure specific aspects of the serializer. These methods are described below.
 
-Many of these methods register a component that is inserted into a chain of components, and offer various overloads that allow to configure the location of the registered component in the chain. This is discussed in detail in the [dedicated documentation page](Serialization.ComponentChainRegistration.md).
+Many of these methods register a component that is inserted into a chain of components, and offer various overloads that allow to configure the location of the registered component in the chain. This is discussed in detail in the [dedicated documentation page](Serialization.ComponentChainRegistration).
 
 ### `IgnoreFields()`
 
@@ -33,7 +33,7 @@ Instructs the serializer to ignore public fields. The default behaviour is to em
 
 ### `WithNamingConvention(INamingConvention)`
 
-Specifies the [naming convention](Serialization.NamingConventions.md) that will be used. The naming convention specifies how .NET member names are converted to YAML keys.
+Specifies the [naming convention](Serialization.NamingConventions) that will be used. The naming convention specifies how .NET member names are converted to YAML keys.
 
 ```c#
 var serializer = new SerializerBuilder()
@@ -43,7 +43,7 @@ var serializer = new SerializerBuilder()
 
 ### `WithTypeResolver(ITypeResolver)`
 
-Specifies the [type resolver](Serialization.TypeResolver.md) that will be used to determine which type should be considered when entering an object's member. By default, `DynamicTypeResolver` is used, which uses the actual type of the object. The other implementation that is included in the library is `StaticTypeResolver`, which uses the declaring type of the member. The difference is better illustrated with an example:
+Specifies the [type resolver](Serialization.TypeResolver) that will be used to determine which type should be considered when entering an object's member. By default, `DynamicTypeResolver` is used, which uses the actual type of the object. The other implementation that is included in the library is `StaticTypeResolver`, which uses the declaring type of the member. The difference is better illustrated with an example:
 
 Consider the following class:
 
@@ -110,7 +110,7 @@ User-defined implementations of the `ITypeResolver` can be used for more advance
 
 ### `WithTagMapping(string, Type)`
 
-Associates a YAML tag to a .NET type. When serializing derived classes or interface implementations, it may be necessary to emit a [tag](https://yaml.org/spec/1.2/spec.html#id2764295) that  indicates the type of the data.
+Associates a YAML tag to a .NET type. When serializing derived classes or interface implementations, it may be necessary to emit a [tag](https://yaml.org/spec/1.2/spec.html#id2764295) that indicates the type of the data.
 
 Building up on the previous example, when we register a tag mapping for the CompanyContact type, we can see that the tag is emitted along with the contact:
 
@@ -161,26 +161,26 @@ outputs:
 
 ### `WithTypeConverter(IYamlTypeConverter)`
 
-Registers a [type converter](Serialization.TypeConverters.md) that can completely take control of the serialization of specific types.
+Registers a [type converter](Serialization.TypeConverters) that can completely take control of the serialization of specific types.
+
+Please refer to the dedicated [documentation page](Serialization.TypeConverters) for more details and usage examples.
 
 ### `WithoutTypeConverter(Type)`
 
-Removes a previously registered [type converter](Serialization.TypeConverters.md). This is mostly useful to disable one of the built-in type converters:
+Removes a previously registered [type converter](Serialization.TypeConverters). This is mostly useful to disable one of the built-in type converters:
 
 - `GuidConverter`
 - `SystemTypeConverter`
 
-Please refer to the dedicated [documentation page](Serialization.TypeConverters.md) for more details and usage examples.
-
 ### `WithTypeInspector()`
 
-Registers a [type inspector](Serialization.TypeInspectors.md) that provides an abstraction over the .NET reflection API. This is most useful to enrich the built-in type inspectors with additional behaviour. For example, the previously discussed `WithAttributeOverride` method uses a type inspector to enrich the information that is collected through the reflection API.
+Registers a [type inspector](Serialization.TypeInspectors) that provides an abstraction over the .NET reflection API. This is most useful to enrich the built-in type inspectors with additional behaviour. For example, the previously discussed `WithAttributeOverride` method uses a type inspector to enrich the information that is collected through the reflection API.
 
-Please refer to the dedicated [documentation page](Serialization.TypeInspectors.md) for more details and usage examples.
+Please refer to the dedicated [documentation page](Serialization.TypeInspectors) for more details and usage examples.
 
 ### `WithoutTypeInspector(Type)`
 
-Removes a previously registered [type inspector](Serialization.TypeInspectors.md). This method is provided for completeness, but be advised doing so will probably break some functionality.
+Removes a previously registered [type inspector](Serialization.TypeInspectors). This method is provided for completeness, but be advised doing so will probably break some functionality.
 
 ### `WithMaximumRecursion(int)`
 

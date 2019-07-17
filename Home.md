@@ -51,8 +51,8 @@ is not a requirement.
 
 The documentation is a work in progress. Here is what is currently covered:
 
-- An [overview of the library's organization](Overview.md).
-- [How to use the serialization](Serialization.md) facilities to convert objects from and to YAML.
+- An [overview of the library's organization](Overview).
+- [How to use the serialization](Serialization) facilities to convert objects from and to YAML.
 
 The [samples page](Samples) contains some code samples that illustrate how to use the library for various use cases.
 
