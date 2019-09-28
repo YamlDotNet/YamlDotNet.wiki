@@ -58,7 +58,7 @@ Task("Update-Samples")
 
                 var program = TransformTextFile("./samples-runner/Program.cs.template", "«", "»")
                     .WithToken("main", RenderCodeBlock(previousCodeBlock.Block, file))
-                    .WithToken("includes", string.Join('\n', includes))
+                    .WithToken("includes", string.Join("\n", includes))
                     .ToString();
 
                 System.IO.File.WriteAllText("./samples-runner/Program.cs", program);

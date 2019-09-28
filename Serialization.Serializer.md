@@ -291,41 +291,65 @@ ship_to:
   state: KS
 ```
 
-### `EmitDefaults()`
+### `ConfigureDefaultValuesHandling(DefaultValuesHandling)`
 
-The default behaviour of the serializer is to ommit values that are the default value for that type. This means that null references are skipped, but also zero-valued integers or enums.
+The default behaviour of the serializer is to emit all properties regardless of their value. The behaviour can be modified if one prefers not to see null or default values. The `configuration` parameter is used to specify how properties with null or default values should be handled:
 
-Calling `EmitDefaults` instructs the serializer that default values should be emitted nonetheless.
+| Value | Behavior |
+|-|-|
+| Preserve | Specifies that all properties are to be emitted regardless of their value. This is the default behavior. |
+| OmitNull | Specifies that properties that contain null references or a null `Nullable<T>` are to be omitted. |
+| OmitDefaults | Specifies that properties that that contain their default value, either `default(T)` or the value specified in [`DefaultValueAttribute`](https://docs.microsoft.com/en-us/dotnet/api/system.componentmodel.defaultvalueattribute) are to be omitted. |
 
-The following example illustrates the difference between the two behaviours:
+The following example illustrates the difference between the behaviours. Consider the following class:
 
-```c#
-var valueWithDefaults = new
+```c# id=nullsanddefaults
+class Model
 {
-    zero = 0,
-    @null = (string)null
-};
-
-Console.WriteLine("# First, without default values (default)");
-new SerializerBuilder()
-    .Build()
-    .Serialize(Console.Out, valueWithDefaults);
-
-Console.WriteLine("# Then, with default values");
-new SerializerBuilder()
-    .EmitDefaults()
-    .Build()
-    .Serialize(Console.Out, valueWithDefaults);
+    public string NullString => null;
+    [DefaultValue("some-default")] public string NullStringWithDefault => null;
+    public int ZeroInteger => 0;
+    public int? NullableInteger => null;
+    [DefaultValue(42)] public int DefaultInteger => 42;
+}
 ```
 
-outputs:
+Compare the outputs depending on the `DefaultValuesHandling` configuration:
+
+```c# include=nullsanddefaults
+var model = new Model();
+
+Console.WriteLine("# DefaultValuesHandling.Preserve (default)");
+new SerializerBuilder()
+    .ConfigureDefaultValuesHandling(DefaultValuesHandling.Preserve)
+    .Build()
+    .Serialize(Console.Out, model);
+
+Console.WriteLine("# DefaultValuesHandling.OmitNull");
+new SerializerBuilder()
+    .ConfigureDefaultValuesHandling(DefaultValuesHandling.OmitNull)
+    .Build()
+    .Serialize(Console.Out, model);
+
+Console.WriteLine("# DefaultValuesHandling.OmitDefaults");
+new SerializerBuilder()
+    .ConfigureDefaultValuesHandling(DefaultValuesHandling.OmitDefaults)
+    .Build()
+    .Serialize(Console.Out, model);
+```
 
 ```yaml output
-# First, without default values (default)
-{}
-# Then, with default values
-zero: 0
-null: 
+# DefaultValuesHandling.Preserve (default)
+NullString: 
+NullStringWithDefault: 
+ZeroInteger: 0
+NullableInteger: 
+DefaultInteger: 42
+# DefaultValuesHandling.OmitNull
+ZeroInteger: 0
+DefaultInteger: 42
+# DefaultValuesHandling.OmitDefaults
+NullStringWithDefault: 
 ```
 
 ### `JsonCompatible()`
