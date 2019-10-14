@@ -39,7 +39,7 @@ you can download the binaries:
 
 ## License
 
-The software is released under the [MIT License](https://github.com/aaubry/YamlDotNet/blob/master/LICENSE).
+The software is released under the [MIT License](https://github.com/aaubry/YamlDotNet/blob/master/LICENSE.txt).
 Before using this software, you should read the license, but basically,
 you are allowed to use the code in any kind of project, commercial or not,
 provided that you redistribute the license with the software.
