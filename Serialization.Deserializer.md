@@ -44,7 +44,7 @@ var dedeserializer = new DeserializerBuilder()
 
 Specifies the [type resolver](Serialization.TypeResolver) that will be used to determine which type should be considered when entering an object's member. By default, `DynamicTypeResolver` is used, which uses the actual type of the object. The other implementation that is included in the library is `StaticTypeResolver`, which uses the declaring type of the member. See the corresponding [documentation on the `SerializerBuilder`](Serialization.Serializer) for an example.
 
-TODO: Add an example of selecting an implementation of an interface
+TODO: Is there a meaningful example that can be included here ?
 
 ### `WithTagMapping(string, Type)`
 
@@ -267,10 +267,112 @@ Final price: 90.243
 
 ### `WithNodeDeserializer`
 
+Registers an additional `INodeDeserializer`. Implementations of `INodeDeserializer` are responsible for deserializing a single object from an `IParser`. This interface can also be used to enrich the behaviour of built-in node deserializers. The following example shows how we can take advantage of this to add validation support to the deserializer.
+
+First, we'll implement a new `INodeDeserializer` that will decorate another INodeDeserializer with validation:
+
+```c# id=validatingNodeDeserializer
+public class ValidatingNodeDeserializer : INodeDeserializer
+{
+    private readonly INodeDeserializer inner;
+
+    public ValidatingNodeDeserializer(INodeDeserializer inner)
+    {
+        this.inner = inner;
+    }
+
+    public bool Deserialize(IParser parser, Type expectedType, Func<IParser, Type, object> nestedObjectDeserializer, out object value)
+    {
+        if (inner.Deserialize(parser, expectedType, nestedObjectDeserializer, out value))
+        {
+            var context = new ValidationContext(value, null, null);
+            Validator.ValidateObject(value, context, true);
+            return true;
+        }
+        return false;
+    }
+}
+```
+
+We'll also add validation attributes to our Contact class:
+
+```c# id=validatedContact
+class Contact
+{
+    [Required]
+    public string Name { get; set; }
+
+    [Required]
+    public string PhoneNumber { get; set; }
+}
+```
+
+We will attempt to deserialize the following document, that is missing the phone number, this will not pass the validation:
+
+```yaml input
+Name: John Smith
+```
+
+Then we can use this deserializer to decorate the built-in `ObjectNodeDeserializer`:
+
+```c# include=validatingNodeDeserializer include=validatedContact
+var deserializer = new DeserializerBuilder()
+    .WithNodeDeserializer(
+        inner => new ValidatingNodeDeserializer(inner),
+        s => s.InsteadOf<ObjectNodeDeserializer>()
+    )
+    .Build();
+
+try
+{
+    deserializer.Deserialize<Contact>(yamlInput);
+}
+catch(YamlException ex)
+{
+    Console.WriteLine(ex.Message);
+    Console.WriteLine(ex.InnerException.Message);
+}
+```
+
+outputs:
+
+```text output
+(Line: 1, Col: 1, Idx: 0) - (Line: 1, Col: 1, Idx: 0): Exception during deserialization
+The PhoneNumber field is required.
+```
+
+### `WithNodeTypeResolver`
+
+Registers an `INodeTypeResolver`. Implementing this interface allows to extend the node type resolution, which is the process of dermining the .NET type that corresponds to a YAML node. This process can be used to resolve tags to types, and also to specify an implementation when the type to deserialize is an interface.
+
+#### Example 1: mapping a set of tags to a set of types
+
+Let's define an `INodeTypeResolver` that will resolve any tag in the format `!clr:<type name>` to the .NET type with the same name.
+
+```c#
+public class SystemTypeFromTagNodeTypeResolver : INodeTypeResolver
+{
+    public bool Resolve(NodeEvent nodeEvent, ref Type currentType)
+    {
+        if (nodeEvent.Tag.StartsWith("!clr:"))
+        {
+            var netTypeName = nodeEvent.Tag.SubString(5);
+            var type = Type.GetType(netTypeName);
+            if (type != null)
+            {
+                currentType = type;
+                return true;
+            }
+        }
+
+        return false;
+    }
+}
+```
 
 
 
-
+// contacts
 
 
 
