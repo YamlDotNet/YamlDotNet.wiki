@@ -7,6 +7,9 @@
             "label": "Build",
             "type": "shell",
             "command": "./build.sh",
+            "windows": {
+                "command": "./build.ps1"
+            },
             "problemMatcher": [
                 "$msCompile"
             ],
