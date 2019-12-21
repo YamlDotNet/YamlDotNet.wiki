@@ -35,8 +35,8 @@ Instructs the deserializer to ignore public fields. The default behaviour is to 
 Specifies the [naming convention](Serialization.NamingConventions) that will be used. The naming convention specifies how .NET member names are converted to YAML keys.
 
 ```c#
-var dedeserializer = new DeserializerBuilder()
-    .WithNamingConvention(new CamelCaseNamingConvention())
+var deserializer = new DeserializerBuilder()
+    .WithNamingConvention(CamelCaseNamingConvention.Instance)
     .Build();
 ```
 
