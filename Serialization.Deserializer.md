@@ -371,6 +371,15 @@ public class SystemTypeFromTagNodeTypeResolver : INodeTypeResolver
 ```
 
 
+### `IgnoreUnmatchedProperties`
+
+If the property corresponding to the YAML key does not exist at the deserialization destination, instruct the deserializer to ignore it and continue processing. The default behavior is to throw an exception if the property corresponding to the YAML key does not exist in the deserialized destination. If this instruction is given, the exception will not be thrown and the key will be ignored and processing will continue.
+
+```c#
+var deserializer = new DeserializerBuilder()
+	.IgnoreUnmatchedProperties()
+ 	.Build();
+```
 
 // contacts
 
