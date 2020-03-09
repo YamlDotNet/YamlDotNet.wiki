@@ -20,4 +20,4 @@
 * *[Deserializing an object graph](Samples.DeserializeObjectGraph)*  
   Shows how to convert a YAML document to an object graph.
 
-* [Building Custom Formatters for .Net Core (Yaml Formatters)](http://www.fiyazhasan.me/building-custom-formatters-for-net-core-yaml-formatters/) by @FiyazBinHasan
+* [Building Custom Formatters for .Net Core (Yaml Formatters)](https://github.com/fiyazbinhasan/CoreFormatters) by @FiyazBinHasan
