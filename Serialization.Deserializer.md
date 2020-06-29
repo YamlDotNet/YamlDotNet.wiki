@@ -356,7 +356,7 @@ public class SystemTypeFromTagNodeTypeResolver : INodeTypeResolver
     {
         if (nodeEvent.Tag.StartsWith("!clr:"))
         {
-            var netTypeName = nodeEvent.Tag.SubString(5);
+            var netTypeName = nodeEvent.Tag.Substring(5);
             var type = Type.GetType(netTypeName);
             if (type != null)
             {
