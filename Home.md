@@ -30,7 +30,7 @@ If you need signed assemblies, install the [YamlDotNet.Signed NuGet package](htt
 PM> Install-Package YamlDotNet.Signed
 ```
 
-YamlDotNet is also available on the [Unity Asset Store](https://www.assetstore.unity3d.com/en/#!/content/36292).
+YamlDotNet is also available on the [Unity Asset Store](https://assetstore.unity.com/packages/tools/integration/yamldotnet-for-unity-36292).
 
 There is also a continuous integration project configured on AppVeyor where
 you can download the binaries:
