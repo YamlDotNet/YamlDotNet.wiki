@@ -30,7 +30,7 @@ GitVersion uses tags in the commit messages to control how the version number is
 | Type | Tag | Effect |
 |-|-|-|
 | Breaking change | `+semver:breaking` | Increments the **major** version number. [Example](https://github.com/aaubry/YamlDotNet/commit/f9a28fc7f991b83bbda5dff351f2b27becba9071) |
-| New feature (non-breaking) | `+semver:feature` | Increments the **major** version number. [Example](https://github.com/aaubry/YamlDotNet/commit/78a57da53bab5f208ad0d8ae7908ae960562a9b1) |
+| New feature (non-breaking) | `+semver:feature` | Increments the **minor** version number. [Example](https://github.com/aaubry/YamlDotNet/commit/78a57da53bab5f208ad0d8ae7908ae960562a9b1) |
 | Bug fix (non-breaking) | `+semver:fix` | Increments the **patch** version number. [Example](https://github.com/aaubry/YamlDotNet/commit/665b182aaaa088736eff779119c6a80ec617c788) |
 
 **It is recommended that when merging any pull request, the appropriate tag is added to the commit message.**
