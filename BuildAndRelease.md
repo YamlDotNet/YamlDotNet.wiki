@@ -48,6 +48,6 @@ The process of creating a release is driven by GitHub releases. Follow this proc
    - Send a tweet about the release;
    - Add a comment to each pull request about the release.
 
-**Notes:** 
+## Notes
 * Before publishing the release, confirm that the version number makes sense according the content of the release. If it is incorrect, delete the release and add a new empty commit on `master` with the correct semver tag, then restart the release procedure.
 * It may take a couple of minutes to show up in Nuget after the release is published
