@@ -232,6 +232,24 @@ strings:
 ints: [1, 2, 3]
 ```
 
+### `WithIndentedSequences()`
+
+The default behaviour of the serializer is to put list items on the same indentation level as the parent item. So by default, lists are indented as follows:
+
+```yaml output
+list:
+- item1
+- item2
+```
+
+By using this option, the emitter will indent list items (just like other items), resulting in the following output:
+
+```yaml output
+list:
+  - item1
+  - item2
+```
+
 ### `EnsureRoundtrip()`
 
 Ensures that it will be possible to deserialize the serialized objects.
