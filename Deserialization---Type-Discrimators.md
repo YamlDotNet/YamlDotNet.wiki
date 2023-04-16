@@ -1,4 +1,4 @@
-# Determine type based on a key existing
+### Determine type based on a key existing
 
 ```csharp
 using YamlDotNet.Serialization;
@@ -59,7 +59,7 @@ Value Type: Type2
 You should be type2
 ```
 
-# Determining type based on the value of a key
+### Determining type based on the value of a key
 ```csharp
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
