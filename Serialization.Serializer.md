@@ -37,7 +37,7 @@ Specifies the [naming convention](Serialization.NamingConventions) that will be 
 
 ```c#
 var serializer = new SerializerBuilder()
-    .WithNamingConvention(new CamelCaseNamingConvention())
+    .WithNamingConvention(CamelCaseNamingConvention.Instance)
     .Build();
 ```
 
