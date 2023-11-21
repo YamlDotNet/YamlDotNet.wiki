@@ -84,7 +84,7 @@ var deserializer = new DeserializerBuilder()
             { "Type1", typeof(Type1) },
             { "Type2", typeof(Type2) }
         };
-        o.AddKeyValueTypeDiscriminator<TypeObject>("ObjectType", valueMappings);
+        o.AddKeyValueTypeDiscriminator<TypeObject>("ObjectType", valueMappings); // "ObjectType" must match the name of the key exactly as it appears in the Yaml document.
     })
     .Build();
 
