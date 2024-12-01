@@ -60,7 +60,4 @@ Usage questions about YamlDotNet should be asked on
 [StackOverflow](http://stackoverflow.com/questions/tagged/yamldotnet),
 and tagged with [yamldotnet](http://stackoverflow.com/tags/yamldotnet/info).
 
-A list of selected questions can be consulted in
-[Frequently Asked Questions](http://aaubry.net/pages/frequently-asked-questions.html).
-
 [Information about the build and release process can be found here.](BuildAndRelease)
